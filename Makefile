@@ -12,7 +12,7 @@ SOURCE ?=
 LABELS := $(if $(SOURCE),--label org.opencontainers.image.source=$(SOURCE))
 GATE_SPLIT ?= holdout
 
-.PHONY: install lint test validate gate build publish up version ci
+.PHONY: install lint test validate gate build publish up version ci train register champion
 
 install:
 	python3 -m pip install -r requirements.txt
@@ -31,14 +31,27 @@ gate:
 	shop-gate --split $(GATE_SPLIT)
 
 build:
-	docker build --build-arg MODEL_VERSION=$(VERSION) -t $(IMAGE):$(VERSION) -t $(IMAGE):$(VERSION)-$(GIT_SHA) $(LABELS) .
+	docker build --build-arg APP_VERSION=$(VERSION) -t $(IMAGE):$(VERSION) -t $(IMAGE):$(VERSION)-$(GIT_SHA) $(LABELS) .
 
 publish:
 	docker push $(IMAGE):$(VERSION)
 	docker push $(IMAGE):$(VERSION)-$(GIT_SHA)
 
 up:
-	MODEL_VERSION=$(VERSION) docker compose up -d --build
+	APP_VERSION=$(VERSION) docker compose up -d --build
+
+# Session 6: train and track a run, then register it only if it passed the gate.
+train:
+	shop-train
+
+register: train
+	shop-registry register
+
+# Point the champion alias at version V and restart the API, which loads it at start-up.
+# Rolling back is the same command with the previous version: make champion V=1
+champion:
+	shop-registry alias champion $(V)
+	docker compose restart api
 
 version:
 	@echo $(VERSION)

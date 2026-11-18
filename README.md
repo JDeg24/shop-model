@@ -117,3 +117,33 @@ Start the whole stack with the version from `pyproject.toml`: `make up`.
 - The version lives only in `pyproject.toml`. To release, change it there; the image tag and `MODEL_VERSION` follow.
 - No GitHub Actions? Run the same workflow locally with `act -j ci` and keep its log.
 - GitLab users: `.gitlab-ci.yml` runs the same `make` targets.
+
+## Tracking and the registry (Session 6, Stage 14)
+
+MLflow runs as one more service, on port 5000, with its records in Postgres and its files in the `mlflow-artifacts` volume.
+
+```
+docker compose up -d db mlflow     # add --profile monitoring for Prometheus and Grafana
+make train                         # train, score the frozen holdout, record the run
+make register                      # train, then register that run: only if it passed the gate, from committed code
+shop-registry alias champion 2     # point the champion alias at version 2
+shop-registry show                 # versions, gate metric and aliases
+```
+
+Each run records the seed, VAT rate, training window, every holdout metric, the git commit, and the SHA-256 of the data and the holdout. `MLFLOW_TRACKING_URI` in `.env` says where runs go.
+
+On an existing database volume, create MLflow's database once: `docker compose exec db createdb -U shop mlflow`.
+
+## Serving from the registry (Session 6, Stage 15)
+
+The image holds code only. At start-up the API loads `models:/shop_model@champion` and records which version it serves.
+
+- `/health`: the process is alive.
+- `/ready`: a model is loaded; answers 503 until then, with `model_version` once ready.
+- Each stored prediction records the model version, for example `shop_model/2`.
+
+Roll back by moving the alias and restarting the API: `make champion V=1`. No rebuild.
+
+To work without the registry on your own machine, outside compose, set `MODEL_URI=models/model.joblib` (written by `shop-train`) and run uvicorn directly. The image holds no model file, so inside compose the API always needs the registry.
+
+The model card is in `docs/model_card.md`; attach it to a version with `shop-registry card 2 docs/model_card.md`.
