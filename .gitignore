@@ -8,3 +8,6 @@ __pycache__/
 .hypothesis/
 kg/build/
 N_A_GRAPHDB_FREE_v11.3.license
+graphdb.license
+incoming/*.proposed.csv
+retrieval/build/

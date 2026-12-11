@@ -1,0 +1,10 @@
+# Challenge cases authored after the main fixture; do not tune on them.
+questions:
+  - {id: c01, query: 'Can the walnut serving board go in the dishwasher?', relevant: [care-wood, care-board]}
+  - {id: c02, query: 'How do I look after the bamboo serving tray?', relevant: [care-bamboo]}
+  - {id: c03, query: 'What goes with copper serving tray?', relevant: [guide-utensils]}
+  - {id: c04, query: 'How do I wash the walnut serving board and the water bottle?', relevant: [care-board, care-wood, care-bottle, care-steel]}
+  - {id: c05, query: 'Who supplied the enamelled cast iron casserole?', relevant: [supplier-harbour]}
+  - {id: c06, query: 'Can I return a faulty electronics item after 90 days?', relevant: [policy-returns]}
+  - {id: c07, query: 'What is the exact weight of the copper stock pot?', relevant: []}
+  - {id: c08, query: 'Does the shop offer international shipping?', relevant: []}

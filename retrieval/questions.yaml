@@ -1,0 +1,19 @@
+# Fixed teaching benchmark. Binary document relevance, manually specified for this fixture.
+# Not independent of corpus authorship; keep frozen for route comparisons.
+questions:
+  - {id: q01, query: 'How do I clean the walnut serving board?', relevant: [care-board, care-wood]}
+  - {id: q02, query: 'How do I care for oak bookends?', relevant: [care-wood]}
+  - {id: q03, query: 'How do I wash bamboo serving tray?', relevant: [care-bamboo]}
+  - {id: q04, query: 'How do I clean HC_0518?', relevant: [care-steel]}
+  - {id: q05, query: 'How do I clean copper stock pot?', relevant: [care-copper]}
+  - {id: q06, query: 'How do I care for cashmere?', relevant: [care-wool]}
+  - {id: q07, query: 'What goes with the walnut serving board?', relevant: [guide-utensils]}
+  - {id: q08, query: 'What goes with candle holders?', relevant: [guide-candles]}
+  - {id: q09, query: 'What goes with the copper stock pot?', relevant: [guide-textiles]}
+  - {id: q10, query: 'What goes with travel?', relevant: [guide-leather]}
+  - {id: q11, query: 'How do I request a return?', relevant: [policy-returns]}
+  - {id: q12, query: 'When will my order arrive? Delivery estimates', relevant: [policy-delivery]}
+  - {id: q13, query: 'How do I wash the stainless steel water bottle?', relevant: [care-bottle, care-steel]}
+  - {id: q14, query: 'What is the warranty on electronics?', relevant: []}
+  - {id: q15, query: 'What is in the Reading corner gift set?', relevant: [guide-gift-reading]}
+  - {id: q16, query: 'Who supplied HC_0518?', relevant: [supplier-harbour]}

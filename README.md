@@ -231,3 +231,23 @@ make kg-validate BATCH=incoming/harbour-cookware.csv   # the batch checked again
   listing must have.
 
 The knowledge is still release 1.0: the batch has not been accepted.
+
+## Session 9, Stage 20: document retrieval
+
+Use the Session 09 document as the main walkthrough. Work at the repository root, on a branch from the completed Stage 19 commit (knowledge release 1.1). The archives are reference end states, not replacements for your Git history. Do not overwrite `.env` or commit generated artefacts. Stage 20 adds `retrieval/`, `src/shop_model/retrieval.py`, `src/shop_model/embedding.py`, `tests/test_retrieval.py` and changes `Makefile`, `pyproject.toml`, `.gitignore` and this README. There are no additional dependencies in the stage.
+
+```bash
+make install
+make kg-check
+make retrieval-index
+make retrieve R=vector K=3 Q='How do I clean the walnut serving board?'
+make retrieve R=dense K=3 Q='How do I clean the walnut serving board?'
+make -s retrieval-eval K=3 > /tmp/s09-main.json
+make -s retrieval-eval K=3 SUITE=challenge > /tmp/s09-challenge.json
+pytest -q tests/test_retrieval.py
+make ci
+```
+
+The reference graph remains release 1.1, with 4,405 triples and fingerprint prefix `68a6dcc532def77d`. The index snapshot contains 24 fictional passages from `retrieval/documents.yaml` (corpus 1.0), graph and corpus fingerprints and the index specification. Both text routes fit their vectors in memory. `R=dense` is eight-dimensional LSA, not a neural embedding model. Evaluation uses the same fixed labels for all routes; do not modify either fixture to improve a result. The Stage 20 default is `vector`; after Stage 21 the same evaluation commands report six routes. No retrieval score threshold is imposed by CI. The generated index is ignored by git.
+
+Optional: with the local Ollama endpoint configured and running, `ollama pull nomic-embed-text`, then `make retrieval-eval NEURAL=1`. `NEURAL=0` or omission does not call Ollama. This route is not required by CI. Record the model digest and the results separately from LSA.
