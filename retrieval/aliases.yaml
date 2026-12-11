@@ -1,0 +1,12 @@
+# Reviewed customer-facing short names. No evaluation labels are used by the linker.
+aliases:
+  walnut serving board: product/walnut-serving-board
+  walnut board: product/walnut-serving-board
+  oak bookends: product/oak-bookends
+  bamboo serving tray: product/bamboo-serving-tray
+  copper stock pot: product/copper-stock-pot
+  stainless steel water bottle: product/water-bottle-750
+  water bottle: product/water-bottle-750
+  stainless saucepan: product/stainless-saucepan-18
+  reading corner gift set: product/gift-set-reading-corner
+  serving gift set: product/gift-set-serving

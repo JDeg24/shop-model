@@ -155,11 +155,22 @@ Q ?= How do I clean the walnut serving board?
 K ?= 3
 SUITE ?= main
 NEURAL ?= 0
+R ?= hybrid
 export Q R K SUITE
-R ?= vector
 retrieval-index: kg-check kg-validate
-	shop-retrieve index
+	shop-graph-retrieve index
 retrieve:
-	shop-retrieve search --query "$$Q" --route "$$R" --k "$$K"
+	shop-graph-retrieve search --query "$$Q" --route "$$R" --k "$$K"
 retrieval-eval:
-	shop-retrieve eval --k "$$K" --suite "$$SUITE" $(if $(filter 1,$(NEURAL)),--neural)
+	shop-graph-retrieve eval --k "$$K" --suite "$$SUITE" $(if $(filter 1,$(NEURAL)),--neural)
+
+# Stage 21: evidence only (no generation).
+.PHONY: retrieval-verify retrieval-serve
+S ?= product/walnut-serving-board
+P ?= madeOf
+O ?= material/wood
+export S P O
+retrieval-verify:
+	shop-graph-retrieve verify --subject "$$S" --predicate "$$P" --object "$$O"
+retrieval-serve:
+	uvicorn shop_model.retrieval_api:app --host 127.0.0.1 --port 8890
