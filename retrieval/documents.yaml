@@ -1,0 +1,28 @@
+# Fictional shop documents, one chunk per short passage. Links reviewed by shop owner.
+# Links are canonical relative IRIs under https://ari3217.example.org/shop/.
+version: '1.0'
+documents:
+  - {id: care-wood, title: Timber surface care, kind: care, entities: [material/wood], text: 'Wipe timber surfaces with a damp cloth. Dry promptly; never soak or put in the dishwasher.'}
+  - {id: care-bamboo, title: Bamboo care, kind: care, entities: [material/bamboo], text: 'Hand wash bamboo with mild detergent and dry immediately. Do not soak.'}
+  - {id: care-copper, title: Copper care, kind: care, entities: [material/copper], text: 'Use a soft cloth and a non-abrasive cleaner on copper surfaces. Dry thoroughly.'}
+  - {id: care-steel, title: Steel care, kind: care, entities: [material/stainless-steel], text: 'Wash stainless steel with warm soapy water and dry to prevent water marks.'}
+  - {id: care-iron, title: Cast iron care, kind: care, entities: [material/cast-iron], text: 'For uncoated cast iron, dry after washing and follow the manufacturer seasoning instructions.'}
+  - {id: care-wool, title: Wool textile care, kind: care, entities: [material/wool], text: 'Follow the textile label. Use a gentle wool cycle only if permitted, and dry flat.'}
+  - {id: care-ceramic, title: Ceramic care, kind: care, entities: [material/ceramic], text: 'Avoid sudden temperature changes in ceramic items; check the item label before machine washing.'}
+  - {id: care-glass, title: Glass care, kind: care, entities: [material/glass], text: 'Clean glass by hand with a soft sponge. Avoid abrasive products.'}
+  - {id: care-board, title: Engraved board note, kind: care, entities: [product/walnut-serving-board], text: 'For the engraved serving board, do not scrub the engraved area with an abrasive pad.'}
+  - {id: care-bottle, title: Bottle care, kind: care, entities: [product/water-bottle-750], text: 'Wash the bottle and lid separately before first use. Let both air dry.'}
+  - {id: care-pan, title: Saute pan instructions, kind: care, entities: [product/copper-saute-pan-24], text: 'Let the 24 cm pan cool before washing. Use only utensils suitable for its lining.'}
+  - {id: guide-utensils, title: Serving utensils, kind: guide, entities: [category/utensils], text: 'Choose salad servers or spoons when laying out a meal; use utensils that suit the food.'}
+  - {id: guide-serveware, title: Serving pieces, kind: guide, entities: [category/serveware], text: 'Boards and trays provide a surface for presenting food to guests.'}
+  - {id: guide-candles, title: Choosing candles, kind: guide, entities: [category/candles], text: 'Select a candle that fits the holder and follow its safety instructions.'}
+  - {id: guide-holders, title: Candle holders, kind: guide, entities: [category/candle-holders], text: 'Choose a stable holder appropriate for the candle diameter.'}
+  - {id: guide-textiles, title: Kitchen textiles, kind: guide, entities: [category/kitchen-textiles], text: 'Keep oven gloves and tea towels at hand when preparing a meal.'}
+  - {id: guide-travel, title: Travel accessories, kind: guide, entities: [category/travel], text: 'Pack compact accessories for a journey. A reusable bottle can travel in a day bag.'}
+  - {id: guide-leather, title: Small leather goods, kind: guide, entities: [category/leather-goods], text: 'A passport holder or keyring helps keep travel essentials organised.'}
+  - {id: guide-gift-serving, title: Serving gift set, kind: guide, entities: [product/gift-set-serving], text: 'The Serving gift set combines a walnut serving board and olive wood salad servers.'}
+  - {id: guide-gift-reading, title: Reading corner gift set, kind: guide, entities: [product/gift-set-reading-corner], text: 'The Reading corner gift set includes oak bookends, an A5 notebook and a fountain pen.'}
+  - {id: guide-stock, title: Stock pot buying note, kind: guide, entities: [product/copper-stock-pot], text: 'The eight litre stock pot is intended for larger quantities of soup or stock.'}
+  - {id: supplier-harbour, title: Harbour Cookware intake, kind: source, entities: [supplier/harbour-cookware], text: 'The Harbour Cookware batch was reviewed before acceptance. Supplier identifiers are retained with the accepted catalogue entries.'}
+  - {id: policy-returns, title: Returns policy, kind: policy, entities: [], text: 'For this fictional shop, contact the shop within 30 days of delivery to request a return. Proof of purchase is required.'}
+  - {id: policy-delivery, title: Delivery policy, kind: policy, entities: [], text: 'Delivery estimates are provided when an order is placed. Contact the shop for an update on an existing order.'}
